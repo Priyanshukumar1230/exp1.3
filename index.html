@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+
+  <style>
+    /* Theme Variables */
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --panel: #eeeeee;
+    }
+
+    body.dark {
+      --bg: #1e1e1e;
+      --text: #ffffff;
+      --panel: #333333;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Dashboard Grid */
+    .dashboard {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: 60px 1fr 40px;
+      height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      grid-area: header;
+      background: var(--panel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--panel);
+      padding: 10px;
+    }
+
+    .sidebar div {
+      margin: 10px 0;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .sidebar div:hover {
+      opacity: 0.7;
+    }
+
+    /* Main Content */
+    .main {
+      grid-area: main;
+      padding: 20px;
+    }
+
+    /* Footer */
+    .footer {
+      grid-area: footer;
+      background: var(--panel);
+      text-align: center;
+    }
+
+    /* Button */
+    button {
+      padding: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <!-- Header -->
+    <div class="header">
+      <h2>Admin Dashboard</h2>
+      <button onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>Overview</div>
+      <div>Users</div>
+      <div>Reports</div>
+      <div>Settings</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <p>Welcome to the Admin Dashboard.</p>
+      <p>This is the main content section.</p>
+    
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Load saved theme on page load
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    // Toggle Theme function
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem(
+        "theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+      );
+    }
+  </script>
+
+</body>
+</html>
